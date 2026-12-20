@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="K49hhsv8CZbW0_32IoBizJ5tVZIf_pRozOd4EqkySWs">
+<title>メルカリ・楽天 利益率3秒計算機 | QuickTool 3s</title>
+<meta name="description" content="販売価格・仕入原価・手数料(10%)・送料から赤字(逆ザヤ)を3秒で判定します。">
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    --accent: #3b82f6; --danger: #ef4444; --success: #10b981;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Meiryo', sans-serif; word-break: keep-all; }
+  body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 32px 24px; }
+  .nav-bar { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .nav-home { color: #60a5fa; text-decoration: none; font-size: 22px; font-weight: bold; }
+  .container { width: 100%; max-width: 960px; background: var(--card); border-radius: 36px; padding: 44px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); border: 2px solid #334155; }
+  .badge { display: inline-block; background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 24px; font-weight: bold; padding: 8px 20px; border-radius: 999px; margin-bottom: 14px; }
+  h1 { font-size: 42px; margin: 0 0 12px 0; line-height: 1.25; }
+  .sub { font-size: 25px; color: var(--muted); margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+  .field { display: flex; flex-direction: column; }
+  label { font-size: 23px; color: var(--muted); margin-bottom: 10px; font-weight: bold; }
+  input { width: 100%; background: #0f172a; border: 2px solid #334155; color: #fff; padding: 22px; border-radius: 18px; font-size: 34px; font-weight: bold; outline: none; transition: 0.2s; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input:focus { border-color: #facc15; box-shadow: 0 0 0 5px rgba(250,204,21,0.3); }
+  button#calc-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 28px; border-radius: 22px; font-size: 34px; font-weight: 900; cursor: pointer; margin-top: 8px; box-shadow: 0 10px 25px rgba(59,130,246,0.4); }
+  .result-box { margin-top: 34px; background: #0f172a; border-radius: 26px; padding: 34px; border: 2px solid #334155; display: none; }
+  .status-pill { display: inline-block; padding: 10px 22px; border-radius: 14px; font-size: 25px; font-weight: 900; margin-bottom: 18px; }
+  .status-danger { background: rgba(239,68,68,0.25); color: #fca5a5; border: 2px solid var(--danger); }
+  .status-safe { background: rgba(16,185,129,0.25); color: #6ee7b7; border: 2px solid var(--success); }
+  .big-num { font-size: 58px; font-weight: 900; margin: 8px 0 18px 0; }
+  .detail-row { display: flex; justify-content: space-between; font-size: 25px; color: var(--muted); padding: 14px 0; border-bottom: 1px dashed #1e293b; gap: 10px; }
+  .disclaimer { font-size: 18px; color: #64748b; margin-top: 14px; line-height: 1.5; }
+  .cta-card { margin-top: 24px; background: linear-gradient(135deg, #1d4ed8, #4338ca); padding: 28px; border-radius: 22px; text-align: center; }
+  .cta-card p { margin: 0 0 18px 0; font-size: 25px; line-height: 1.45; font-weight: bold; }
+  .cta-btn { display: inline-block; background: #facc15; color: #0f172a; text-decoration: none; font-weight: 900; font-size: 27px; padding: 18px 32px; border-radius: 14px; }
+  .seo-section { width: 100%; max-width: 960px; margin-top: 36px; color: var(--muted); font-size: 24px; line-height: 1.75; background: rgba(30,41,59,0.5); padding: 34px; border-radius: 28px; }
+  .seo-section h2 { color: var(--text); font-size: 30px; margin-top: 0; }
+
+  @media (max-width: 600px) {
+    body { padding: 14px 12px; }
+    .nav-home { font-size: 14px; }
+    .container { padding: 22px 16px; border-radius: 20px; }
+    .badge { font-size: 13px; padding: 5px 12px; margin-bottom: 10px; }
+    h1 { font-size: 21px; margin-bottom: 8px; }
+    .sub { font-size: 14px; margin-bottom: 16px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    label { font-size: 12px; margin-bottom: 6px; }
+    input { padding: 12px 10px; font-size: 17px; border-radius: 12px; }
+    button#calc-btn { padding: 15px; font-size: 17px; border-radius: 14px; }
+    .result-box { margin-top: 20px; padding: 18px 14px; border-radius: 16px; }
+    .status-pill { font-size: 13px; padding: 7px 12px; border-radius: 10px; margin-bottom: 12px; }
+    .big-num { font-size: 28px; margin: 6px 0 12px 0; }
+    .detail-row { font-size: 13px; padding: 10px 0; }
+    .disclaimer { font-size: 12px; }
+    .cta-card { margin-top: 16px; padding: 18px 14px; border-radius: 16px; }
+    .cta-card p { font-size: 14px; margin-bottom: 12px; }
+    .cta-btn { display: block; width: 100%; font-size: 15px; padding: 14px 12px; border-radius: 12px; }
+    .seo-section { margin-top: 20px; padding: 20px 16px; border-radius: 18px; font-size: 14px; }
+    .seo-section h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="nav-bar"><a href="../index.html" class="nav-home">← 퀵툴 3초(QuickTool 3s) 無料ツール一覧へ</a></div>
+  <div class="container">
+    <span class="badge"><span id="cur-year">2026</span> 物販・せどり · 無料Webツール</span>
+    <h1>メルカリ・楽天 利益率3秒計算機</h1>
+    <p class="sub">販売価格・仕入原価・手数料(10%)・送料から赤字(逆ザヤ)を3秒で判定します。</p>
+    <div class="grid">
+      <div class="field">
+        <label>販売価格 (円)</label>
+        <input type="number" inputmode="decimal" id="v1" value="2500" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>仕入原価 (円)</label>
+        <input type="number" inputmode="decimal" id="v2" value="1600" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>販売手数料 (%)</label>
+        <input type="number" inputmode="decimal" id="v3" value="10.0" step="0.01" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>送料・梱包資材費 (円)</label>
+        <input type="number" inputmode="decimal" id="v4" value="750" oninput="liveRecalc()">
+      </div></div>
+    <button id="calc-btn" onclick="runCalc()">3秒で計算結果を見る</button>
+    <div class="result-box" id="result-box">
+      <div id="status-pill" class="status-pill">Done</div>
+      <div style="font-size:15px; color:#94a3b8;">計算結果</div>
+      <div class="big-num" id="main-result">0</div>
+      <div id="detail-rows"></div>
+      <div class="disclaimer">※ 本ツールは素早い判断のための一次シミュレーション用です。正確な税額等は税理士・専門家にご確認ください。</div>
+      <div class="cta-card">
+        <p>⚡ 他の無料3秒計算ツールも使ってみませんか？<br>メルカリ利益率 · 扶養の壁 · 副業税金 · 退職金 · 新NISA配当</p>
+        <a href="../index.html" class="cta-btn">無料Web計算機一覧を見る →</a>
+      </div>
+    </div>
+  </div>
+  <div class="seo-section"><h2>メルカリ・楽天せどりで赤字を防ぐ利益計算の基本</h2><p>フリマアプリやEC物販では、販売手数料（10%）と送料・梱包費を差し引いた実質利益率を出品前に計算することが不可欠です。</p></div>
+<script>
+document.getElementById('cur-year').innerText = new Date().getFullYear();
+let hasCalculated = false;
+function liveRecalc() { if (hasCalculated) runCalc(); }
+function runCalc() {
+  hasCalculated = true;
+  const v1 = parseFloat(document.getElementById('v1').value) || 0;
+  const v2 = parseFloat(document.getElementById('v2').value) || 0;
+  const v3 = parseFloat(document.getElementById('v3').value) || 0;
+  const v4 = parseFloat(document.getElementById('v4').value) || 0;
+  let isWarning = false, statusText = '', mainResult = '', rows = [];
+  
+            const feeAmt = Math.round(v1 * (v3 / 100));
+            const netProfit = v1 - v2 - feeAmt - v4;
+            const margin = v1 > 0 ? ((netProfit / v1) * 100).toFixed(1) : 0;
+            const denom = 1 - (v3 / 100);
+            const bep = denom > 0 ? Math.round((v2 + v4) / denom) : 0;
+            isWarning = (netProfit <= 0 || margin < 15);
+            statusText = netProfit <= 0 ? '🚨 警告：売るほど損をする赤字状態です！' : (margin < 15 ? '⚠️ 注意：利益率15%未満の危険ライン' : '✅ 安全：健全な高利益モデルです');
+            mainResult = netProfit.toLocaleString() + '円 (' + margin + '%)';
+            rows = [
+                ['プラットフォーム手数料', '-' + feeAmt.toLocaleString() + '円'],
+                ['原価＋送料・梱包費', '-' + (v2 + v4).toLocaleString() + '円'],
+                ['損益分岐の最低販売価格', bep.toLocaleString() + '円以上推奨']
+            ];
+        
+  const box = document.getElementById('result-box');
+  const pill = document.getElementById('status-pill');
+  const resEl = document.getElementById('main-result');
+  box.style.display = 'block';
+  pill.className = isWarning ? 'status-pill status-danger' : 'status-pill status-safe';
+  pill.innerText = statusText;
+  resEl.style.color = isWarning ? '#ef4444' : '#10b981';
+  resEl.innerText = mainResult;
+  document.getElementById('detail-rows').innerHTML = rows.map(
+    r => `<div class="detail-row"><span>${r[0]}</span><span style="color:#f8fafc;font-weight:bold;">${r[1]}</span></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>

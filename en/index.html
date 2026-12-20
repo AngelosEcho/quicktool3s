@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="K49hhsv8CZbW0_32IoBizJ5tVZIf_pRozOd4EqkySWs">
+<title>QuickTool 3s — Free Online Calculators (No Install)</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Meiryo', sans-serif; word-break: keep-all; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; }
+  .header { text-align: center; max-width: 680px; margin-bottom: 28px; }
+  .badge { display: inline-block; background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 13px; font-weight: bold; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+  h1 { font-size: 28px; margin: 0 0 10px 0; }
+  .header p { color: #94a3b8; font-size: 15px; margin: 0; line-height: 1.5; }
+  .grid { width: 100%; max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .tool-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 22px; text-decoration: none; color: inherit; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+  .tool-card:hover { border-color: #3b82f6; transform: translateY(-3px); }
+  .tag { align-self: flex-start; background: rgba(250,204,21,0.15); color: #facc15; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 8px; margin-bottom: 10px; }
+  .tool-card h2 { font-size: 19px; margin: 0 0 8px 0; color: #f8fafc; }
+  .tool-card p { font-size: 14px; color: #94a3b8; margin: 0 0 16px 0; line-height: 1.5; }
+  .go { font-size: 14px; font-weight: bold; color: #60a5fa; }
+
+  .lang-bar { width: 100%; max-width: 720px; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; text-decoration: none; transition: 0.2s; }
+  .lang-btn:hover { border-color: #3b82f6; color: #f8fafc; }
+  .lang-btn.active { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
+</style>
+
+<link rel="alternate" hreflang="ko" href="https://angelosecho.github.io/quicktool3s/" />
+<link rel="alternate" hreflang="en" href="https://angelosecho.github.io/quicktool3s/en/" />
+<link rel="alternate" hreflang="ja" href="https://angelosecho.github.io/quicktool3s/ja/" />
+<link rel="alternate" hreflang="x-default" href="https://angelosecho.github.io/quicktool3s/" />
+</head>
+<body>
+  <div class="lang-bar">
+    <a href="../index.html" class="lang-btn" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇰🇷 한국어</a>
+    <a href="./index.html" class="lang-btn active" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇺🇸 English</a>
+    <a href="../ja/index.html" class="lang-btn" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇯🇵 日本語</a>
+  </div>
+  <div class="header">
+    <span class="badge"><span id="cur-year">2026</span> QuickTool 3s (EN)</span>
+    <h1>Free 3-Second Online Calculators</h1>
+    <p>No app install, no sign-up. Calculate profit margins, taxes, paychecks, and dividends instantly.</p>
+  </div>
+  <div class="grid">
+      <a href="./amazon-margin/index.html" class="tool-card">
+        <span class="tag">E-Commerce</span>
+        <h2>Amazon & Shopify Profit Margin Calculator</h2>
+        <p>Calculate net profit, FBA/platform fees, ad spend, and break-even price in 3 seconds.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a>
+      <a href="./overtime-pay/index.html" class="tool-card">
+        <span class="tag">Work & Pay</span>
+        <h2>Hourly & Overtime Paycheck Calculator</h2>
+        <p>Instantly calculate weekly gross pay, 1.5x overtime bonus, and estimated take-home pay.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a>
+      <a href="./freelancer-tax/index.html" class="tool-card">
+        <span class="tag">Tax & 1099</span>
+        <h2>1099 Freelancer Tax & Write-Off Estimator</h2>
+        <p>Estimate your IRS self-employment tax (15.3%) and income tax after business deductions.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a>
+      <a href="./retirement-401k/index.html" class="tool-card">
+        <span class="tag">Retirement</span>
+        <h2>401(k) & Severance Wealth Calculator</h2>
+        <p>Project your 401(k) compound growth including employer match over your career.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a>
+      <a href="./loan-payment/index.html" class="tool-card">
+        <span class="tag">Loans & Debt</span>
+        <h2>Mortgage & Auto Loan Monthly Calculator</h2>
+        <p>Compare monthly payments and total interest across different APR interest rates.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a>
+      <a href="./dividend-income/index.html" class="tool-card">
+        <span class="tag">Dividends</span>
+        <h2>Monthly Dividend Income Calculator</h2>
+        <p>Find out how much passive monthly dividend income your portfolio generates.</p>
+        <span class="go">Calculate in 3s →</span>
+      </a></div>
+<script>document.getElementById('cur-year').innerText = new Date().getFullYear();</script>
+</body>
+</html>

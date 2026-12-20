@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="K49hhsv8CZbW0_32IoBizJ5tVZIf_pRozOd4EqkySWs">
+<title>QuickTool 3s — 登録不要の無料Web計算機まとめ</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Meiryo', sans-serif; word-break: keep-all; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; }
+  .header { text-align: center; max-width: 680px; margin-bottom: 28px; }
+  .badge { display: inline-block; background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 13px; font-weight: bold; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+  h1 { font-size: 28px; margin: 0 0 10px 0; }
+  .header p { color: #94a3b8; font-size: 15px; margin: 0; line-height: 1.5; }
+  .grid { width: 100%; max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .tool-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 22px; text-decoration: none; color: inherit; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+  .tool-card:hover { border-color: #3b82f6; transform: translateY(-3px); }
+  .tag { align-self: flex-start; background: rgba(250,204,21,0.15); color: #facc15; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 8px; margin-bottom: 10px; }
+  .tool-card h2 { font-size: 19px; margin: 0 0 8px 0; color: #f8fafc; }
+  .tool-card p { font-size: 14px; color: #94a3b8; margin: 0 0 16px 0; line-height: 1.5; }
+  .go { font-size: 14px; font-weight: bold; color: #60a5fa; }
+
+  .lang-bar { width: 100%; max-width: 720px; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; text-decoration: none; transition: 0.2s; }
+  .lang-btn:hover { border-color: #3b82f6; color: #f8fafc; }
+  .lang-btn.active { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
+</style>
+
+<link rel="alternate" hreflang="ko" href="https://angelosecho.github.io/quicktool3s/" />
+<link rel="alternate" hreflang="en" href="https://angelosecho.github.io/quicktool3s/en/" />
+<link rel="alternate" hreflang="ja" href="https://angelosecho.github.io/quicktool3s/ja/" />
+<link rel="alternate" hreflang="x-default" href="https://angelosecho.github.io/quicktool3s/" />
+</head>
+<body>
+  <div class="lang-bar">
+    <a href="../index.html" class="lang-btn" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇰🇷 한국어</a>
+    <a href="../en/index.html" class="lang-btn" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇺🇸 English</a>
+    <a href="./index.html" class="lang-btn active" onclick="sessionStorage.setItem('qt_lang_manual', '1')">🇯🇵 日本語</a>
+  </div>
+  <div class="header">
+    <span class="badge"><span id="cur-year">2026</span> QuickTool 3s (JA)</span>
+    <h1>登録・アプリ不要の無料3秒計算機</h1>
+    <p>お金・税金・利益率・新NISA配当をスマホで3秒自動計算します。</p>
+  </div>
+  <div class="grid">
+      <a href="./mercari-margin/index.html" class="tool-card">
+        <span class="tag">物販・せどり</span>
+        <h2>メルカリ・楽天 利益率3秒計算機</h2>
+        <p>販売価格・仕入原価・手数料(10%)・送料から赤字(逆ザヤ)を3秒で判定します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a>
+      <a href="./parttime-wall/index.html" class="tool-card">
+        <span class="tag">バイト・扶養</span>
+        <h2>バイト手取り・扶養内(103万/130万)計算機</h2>
+        <p>時給と週の労働時間から年間収入見込みと「103万・130万の壁」を即判定します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a>
+      <a href="./sidejob-tax/index.html" class="tool-card">
+        <span class="tag">副業・税金</span>
+        <h2>副業20万円ルール・確定申告 税金計算機</h2>
+        <p>副業の売上と経費を入力するだけで確定申告の必要性と概算税額を計算します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a>
+      <a href="./retirement-pay/index.html" class="tool-card">
+        <span class="tag">退職・転職</span>
+        <h2>退職金 手取り3秒シミュレーター</h2>
+        <p>退職金見込額と勤続年数から退職所得控除と税引後の手取り額を計算します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a>
+      <a href="./mortgage-loan/index.html" class="tool-card">
+        <span class="tag">ローン・住宅</span>
+        <h2>住宅ローン 毎月返済額3秒計算機</h2>
+        <p>借入金額と金利・返済期間を入力するだけで毎月返済額と総利息を算出します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a>
+      <a href="./nisa-dividend/index.html" class="tool-card">
+        <span class="tag">新NISA・配当</span>
+        <h2>新NISA 配当金・不労所得 計算機</h2>
+        <p>投資元本と配当利回りから新NISA非課税メリットと毎月の配当金を計算します。</p>
+        <span class="go">3秒で計算する →</span>
+      </a></div>
+<script>document.getElementById('cur-year').innerText = new Date().getFullYear();</script>
+</body>
+</html>
