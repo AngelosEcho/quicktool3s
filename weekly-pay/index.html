@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="K49hhsv8CZbW0_32IoBizJ5tVZIf_pRozOd4EqkySWs">
+<title>주휴수당 3초 자동 계산기 - 최신 기준 3초 자동 계산기 | 퀵툴 3초</title>
+<meta name="description" content="시급과 주간 근무시간만 넣으면 주휴수당과 예상 월급을 즉시 계산합니다.">
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    --accent: #3b82f6; --accent-hover: #2563eb; --danger: #ef4444; --success: #10b981;
+  }
+  * { box-sizing: border-box; font-family: 'Malgun Gothic', -apple-system, sans-serif; word-break: keep-all; }
+  body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 32px 24px; }
+  .nav-bar { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .nav-home { color: #60a5fa; text-decoration: none; font-size: 22px; font-weight: bold; }
+  .container { width: 100%; max-width: 960px; background: var(--card); border-radius: 36px; padding: 44px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); border: 2px solid #334155; }
+  .badge { display: inline-block; background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 24px; font-weight: bold; padding: 8px 20px; border-radius: 999px; margin-bottom: 14px; }
+  h1 { font-size: 44px; margin: 0 0 12px 0; line-height: 1.25; }
+  .sub { font-size: 26px; color: var(--muted); margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+  .field { display: flex; flex-direction: column; }
+  label { font-size: 24px; color: var(--muted); margin-bottom: 10px; font-weight: bold; }
+  input { width: 100%; background: #0f172a; border: 2px solid #334155; color: #fff; padding: 22px; border-radius: 18px; font-size: 34px; font-weight: bold; outline: none; transition: 0.2s; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input:focus { border-color: #facc15; box-shadow: 0 0 0 5px rgba(250,204,21,0.3); }
+  button#calc-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 28px; border-radius: 22px; font-size: 34px; font-weight: 900; cursor: pointer; transition: 0.15s; margin-top: 8px; box-shadow: 0 10px 25px rgba(59,130,246,0.4); }
+  .result-box { margin-top: 34px; background: #0f172a; border-radius: 26px; padding: 34px; border: 2px solid #334155; display: none; }
+  .status-pill { display: inline-block; padding: 10px 22px; border-radius: 14px; font-size: 26px; font-weight: 900; margin-bottom: 18px; }
+  .status-danger { background: rgba(239,68,68,0.25); color: #fca5a5; border: 2px solid var(--danger); }
+  .status-safe { background: rgba(16,185,129,0.25); color: #6ee7b7; border: 2px solid var(--success); }
+  .big-num { font-size: 60px; font-weight: 900; margin: 8px 0 18px 0; letter-spacing: -1px; }
+  .detail-row { display: flex; justify-content: space-between; font-size: 26px; color: var(--muted); padding: 14px 0; border-bottom: 1px dashed #1e293b; gap: 10px; }
+  .disclaimer { font-size: 18px; color: #64748b; margin-top: 14px; line-height: 1.5; }
+  .cta-card { margin-top: 24px; background: linear-gradient(135deg, #1d4ed8, #4338ca); padding: 28px; border-radius: 22px; text-align: center; }
+  .cta-card p { margin: 0 0 18px 0; font-size: 26px; line-height: 1.45; font-weight: bold; }
+  .cta-btn { display: inline-block; background: #facc15; color: #0f172a; text-decoration: none; font-weight: 900; font-size: 28px; padding: 18px 32px; border-radius: 14px; }
+  .seo-section { width: 100%; max-width: 960px; margin-top: 36px; color: var(--muted); font-size: 24px; line-height: 1.75; background: rgba(30,41,59,0.5); padding: 34px; border-radius: 28px; }
+  .seo-section h2 { color: var(--text); font-size: 30px; margin-top: 0; }
+  @media (max-width: 600px) {
+    body { padding: 14px 12px; }
+    .nav-home { font-size: 14px; }
+    .container { padding: 22px 16px; border-radius: 20px; }
+    .badge { font-size: 13px; padding: 5px 12px; margin-bottom: 10px; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    .sub { font-size: 14px; margin-bottom: 16px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    label { font-size: 13px; margin-bottom: 6px; }
+    input { padding: 12px 10px; font-size: 17px; border-radius: 12px; }
+    button#calc-btn { padding: 15px; font-size: 17px; border-radius: 14px; }
+    .result-box { margin-top: 20px; padding: 18px 14px; border-radius: 16px; }
+    .status-pill { font-size: 14px; padding: 7px 12px; border-radius: 10px; margin-bottom: 12px; }
+    .big-num { font-size: 28px; margin: 6px 0 12px 0; }
+    .detail-row { font-size: 14px; padding: 10px 0; }
+    .disclaimer { font-size: 12px; }
+    .cta-card { margin-top: 16px; padding: 18px 14px; border-radius: 16px; }
+    .cta-card p { font-size: 15px; margin-bottom: 12px; }
+    .cta-btn { display: block; width: 100%; font-size: 15px; padding: 14px 12px; border-radius: 12px; }
+    .seo-section { margin-top: 20px; padding: 20px 16px; border-radius: 18px; font-size: 14px; }
+    .seo-section h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="nav-bar">
+    <a href="../index.html" class="nav-home">← 퀵툴 3초 전체 계산기 목록</a>
+  </div>
+  <div class="container">
+    <span class="badge"><span id="cur-year">2026</span> 알바·노무 필수 무료 툴</span>
+    <h1>주휴수당 3초 자동 계산기</h1>
+    <p class="sub">시급과 주간 근무시간만 넣으면 주휴수당과 예상 월급을 즉시 계산합니다.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>시급 (원)</label>
+        <input type="number" inputmode="decimal" id="v1" value="10320" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>주간 총 근무시간</label>
+        <input type="number" inputmode="decimal" id="v2" value="14" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>주간 근무일수 (일)</label>
+        <input type="number" inputmode="decimal" id="v3" value="3" oninput="liveRecalc()">
+      </div>
+      <div class="field">
+        <label>세금 공제 (3.3% 적용시 1)</label>
+        <input type="number" inputmode="decimal" id="v4" value="0" oninput="liveRecalc()">
+      </div>
+    </div>
+
+    <button id="calc-btn" onclick="runCalc()">3초 만에 결과 확인하기</button>
+
+    <div class="result-box" id="result-box">
+      <div id="status-pill" class="status-pill">계산 완료</div>
+      <div style="font-size:15px; color:#94a3b8;">핵심 계산 결과</div>
+      <div class="big-num" id="main-result">0원</div>
+      <div id="detail-rows"></div>
+      <div class="disclaimer">* 본 계산기는 빠른 1차 시뮬레이션용 무료 웹 툴이며, 개인별 상세 조건에 따라 실제 금액과 차이가 있을 수 있습니다.</div>
+
+      <div class="cta-card">
+        <p>⚡ 다른 무료 계산기도 3초 만에 써보세요!<br>주휴수당 · 연말정산 · 퇴직금 · 역마진 · 배당금 올인원 허브</p>
+        <a href="../index.html" class="cta-btn">전체 무료 웹 계산기 모음 보기 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seo-section">
+    <h2>주휴수당 지급 조건과 정확한 계산 방법</h2>
+    <p>주휴수당은 일주일 동안 소정근로시간을 개근하고 주당 15시간 이상 근무한 모든 근로자에게 지급되는 유급휴일 수당입니다.</p>
+  </div>
+
+<script>
+document.getElementById('cur-year').innerText = new Date().getFullYear();
+let hasCalculated = false;
+
+function liveRecalc() {
+  if (hasCalculated) runCalc();
+}
+
+function runCalc() {
+  hasCalculated = true;
+  const v1 = parseFloat(document.getElementById('v1').value) || 0;
+  const v2 = parseFloat(document.getElementById('v2').value) || 0;
+  const v3 = parseFloat(document.getElementById('v3').value) || 0;
+  const v4 = parseFloat(document.getElementById('v4').value) || 0;
+
+  let isWarning = false;
+  let statusText = '✅ 계산 완료';
+  let mainResult = '0원';
+  let rows = [];
+
+  
+            let weeklyPay = 0;
+            if (v2 >= 15) {
+                const recognizedHours = Math.min(v2, 40);
+                weeklyPay = Math.round((recognizedHours / 40) * 8 * v1);
+            }
+            const basePay = Math.round(v1 * v2);
+            const totalWeekly = basePay + weeklyPay;
+            const monthlyEst = Math.round(totalWeekly * 4.345);
+            const tax = v4 === 1 ? Math.round(monthlyEst * 0.033) : 0;
+            const netMonthly = monthlyEst - tax;
+            isWarning = (v2 < 15);
+            statusText = isWarning ? '⚠️ 주의: 주 15시간 미만은 주휴수당 미대상입니다' : '✅ 확인: 주휴수당 지급 대상입니다!';
+            mainResult = '주휴수당 ' + weeklyPay.toLocaleString() + '원';
+            rows = [
+                ['주간 기본급', basePay.toLocaleString() + '원'],
+                ['주휴수당 포함 주급', totalWeekly.toLocaleString() + '원'],
+                ['예상 월 실수령액 (4.345주)', netMonthly.toLocaleString() + '원']
+            ];
+        
+
+  const box = document.getElementById('result-box');
+  const pill = document.getElementById('status-pill');
+  const resEl = document.getElementById('main-result');
+
+  box.style.display = 'block';
+  pill.className = isWarning ? 'status-pill status-danger' : 'status-pill status-safe';
+  pill.innerText = statusText;
+  resEl.style.color = isWarning ? '#ef4444' : '#10b981';
+  resEl.innerText = mainResult;
+
+  document.getElementById('detail-rows').innerHTML = rows.map(
+    r => `<div class="detail-row"><span>${r[0]}</span><span style="color:#f8fafc;font-weight:bold;">${r[1]}</span></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>

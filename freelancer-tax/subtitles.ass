@@ -1,0 +1,17 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Malgun Gothic,58,&H00FFFFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,3,4,0,2,50,50,330,1
+Style: TopHook,Malgun Gothic,62,&H0000FFFF,&H000000FF,&H00000000,&HCC000000,-1,0,0,0,100,100,0,0,3,4,0,8,40,40,75,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:24.97,TopHook,,0,0,0,,프리랜서 3.3% 떼인 세금\N내가 돌려받을 환급액 3초 조회
+Dialogue: 0,0:00:00.00,0:00:06.41,Default,,0,0,0,,외주나 알바로 3.3% 세금을 떼이고\N계신다면 5월에 큰돈을 돌려받을 수 있습니다.
+Dialogue: 0,0:00:06.41,0:00:13.20,Default,,0,0,0,,연간 총수입과 단순경비율만 넣으면 이미\N낸 세금과 결정세액을 1초 만에 비교합니다.
+Dialogue: 0,0:00:13.20,0:00:18.72,Default,,0,0,0,,수입 구간에 따라 환급액이 수십만\N원에서 백만 원 넘게 차이 날 수 있습니다.
+Dialogue: 0,0:00:18.72,0:00:24.17,Default,,0,0,0,,회원가입 없이 3초 만에 확인하는\N무료 계산기 링크는 프로필에 있습니다.

@@ -1,0 +1,17 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Malgun Gothic,58,&H00FFFFFF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,3,4,0,2,50,50,330,1
+Style: TopHook,Malgun Gothic,62,&H0000FFFF,&H000000FF,&H00000000,&HCC000000,-1,0,0,0,100,100,0,0,3,4,0,8,40,40,75,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:25.40,TopHook,,0,0,0,,알바 주휴수당 못 받으면 손해!\N3초 만에 내 주휴수당 확인하기
+Dialogue: 0,0:00:00.00,0:00:06.82,Default,,0,0,0,,주 14시간 일하면 주휴수당이 0원이지만,\N딱 1시간만 더 일하면 이야기가 달라집니다.
+Dialogue: 0,0:00:06.82,0:00:13.08,Default,,0,0,0,,지금 화면처럼 주간 근무시간을 20시간으로\N바꾸면 매주 주휴수당이 자동으로 붙습니다.
+Dialogue: 0,0:00:13.08,0:00:19.10,Default,,0,0,0,,내 시급과 근무시간으로 매달 얼마를\N더 받아야 하는지 3초 만에 확인해 보세요.
+Dialogue: 0,0:00:19.10,0:00:24.60,Default,,0,0,0,,설치 없이 바로 쓰는 무료 주휴수당\N계산기 링크는 프로필에 걸어뒀습니다.
