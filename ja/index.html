@@ -31,6 +31,18 @@
   .aff-text { font-size: 16px; color: #f8fafc; font-weight: bold; line-height: 1.45; margin: 0; }
   .aff-btn { align-self: flex-start; color: #facc15; text-decoration: none; font-size: 15px; font-weight: 900; }
   .ad-slot { width: 100%; max-width: 960px; margin-top: 20px; text-align: center; }
+
+  .pro-banner { width: 100%; max-width: 720px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #3b82f6; border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .pro-banner-text { flex: 1; min-width: 220px; }
+  .pro-badge { display: inline-block; background: rgba(250,204,21,0.18); color: #facc15; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .pro-banner p { margin: 0; font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
+  .pro-banner-btn { background: #3b82f6; color: #ffffff; text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; transition: 0.2s; }
+  .pro-banner-btn:hover { background: #2563eb; }
+  .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .go-link { text-decoration: none; font-size: 14px; font-weight: bold; color: #60a5fa; }
+  .go-link:hover { text-decoration: underline; }
+  .pay-link-btn { display: inline-block; text-align: center; background: rgba(250,204,21,0.12); color: #facc15; border: 1px solid rgba(250,204,21,0.45); text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 10px; transition: 0.2s; }
+  .pay-link-btn:hover { background: rgba(250,204,21,0.22); }
 </style>
 
 <link rel="alternate" hreflang="ko" href="https://angelosecho.github.io/quicktool3s/" />
@@ -49,43 +61,62 @@
     <h1>登録・アプリ不要の無料3秒計算機</h1>
     <p>お金・税金・利益率・新NISA配当をスマホで3秒自動計算します。</p>
   </div>
+    <div class="pro-banner">
+    <div class="pro-banner-text">
+      <span class="pro-badge">リリース記念 66% OFF</span>
+      <p>毎回数字を入力する手間をゼロに！<b>Excel自動化＋Notion管理DBセット</b>を買い切りで手に入れる。</p>
+    </div>
+    <a href="https://quicktool3s.booth.pm/items/9461266" class="pro-banner-btn" target="_blank" rel="noopener noreferrer">物販利益マスターExcel版を入手 (¥980) →</a>
+  </div>
   <div class="grid">
-      <a href="./mercari-margin/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">物販・せどり</span>
         <h2>メルカリ・楽天 利益率3秒計算機</h2>
         <p>販売価格・仕入原価・手数料(10%)・送料から赤字(逆ザヤ)を3秒で判定します。</p>
-        <span class="go">3秒で計算する →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./mercari-margin/index.html" class="go-link">インストール不要で無料計算する →</a>
+          <a href="https://quicktool3s.booth.pm/items/9461266" class="pay-link-btn" target="_blank" rel="noopener noreferrer">📊 物販・EC利益マスターExcel＋Notion版 (¥980)</a>
+        </div>
+      </div>
       <a href="./parttime-wall/index.html" class="tool-card">
         <span class="tag">バイト・扶養</span>
         <h2>バイト手取り・扶養内(103万/130万)計算機</h2>
         <p>時給と週の労働時間から年間収入見込みと「103万・130万の壁」を即判定します。</p>
         <span class="go">3秒で計算する →</span>
       </a>
-      <a href="./sidejob-tax/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">副業・税金</span>
         <h2>副業20万円ルール・確定申告 税金計算機</h2>
         <p>副業の売上と経費を入力するだけで確定申告の必要性と概算税額を計算します。</p>
-        <span class="go">3秒で計算する →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./sidejob-tax/index.html" class="go-link">インストール不要で無料計算する →</a>
+          <a href="https://quicktool3s.booth.pm/items/9461378" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 新NISA配当・ローン・副業税金版 (¥980)</a>
+        </div>
+      </div>
       <a href="./retirement-pay/index.html" class="tool-card">
         <span class="tag">退職・転職</span>
         <h2>退職金 手取り3秒シミュレーター</h2>
         <p>退職金見込額と勤続年数から退職所得控除と税引後の手取り額を計算します。</p>
         <span class="go">3秒で計算する →</span>
       </a>
-      <a href="./mortgage-loan/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">ローン・住宅</span>
         <h2>住宅ローン 毎月返済額3秒計算機</h2>
         <p>借入金額と金利・返済期間を入力するだけで毎月返済額と総利息を算出します。</p>
-        <span class="go">3秒で計算する →</span>
-      </a>
-      <a href="./nisa-dividend/index.html" class="tool-card">
+        <div class="card-actions">
+          <a href="./mortgage-loan/index.html" class="go-link">インストール不要で無料計算する →</a>
+          <a href="https://quicktool3s.booth.pm/items/9461378" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 新NISA配当・ローン・副業税金版 (¥980)</a>
+        </div>
+      </div>
+      <div class="tool-card">
         <span class="tag">新NISA・配当</span>
         <h2>新NISA 配当金・不労所得 計算機</h2>
         <p>投資元本と配当利回りから新NISA非課税メリットと毎月の配当金を計算します。</p>
-        <span class="go">3秒で計算する →</span>
-      </a></div>
+        <div class="card-actions">
+          <a href="./nisa-dividend/index.html" class="go-link">インストール不要で無料計算する →</a>
+          <a href="https://quicktool3s.booth.pm/items/9461378" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 新NISA配当・ローン・副業税金版 (¥980)</a>
+        </div>
+      </div></div>
 <script>document.getElementById('cur-year').innerText = new Date().getFullYear();</script>
 </body>
 </html>

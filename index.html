@@ -25,6 +25,18 @@
   .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; text-decoration: none; transition: 0.2s; }
   .lang-btn:hover { border-color: #3b82f6; color: #f8fafc; }
   .lang-btn.active { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
+
+  .pro-banner { width: 100%; max-width: 720px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #3b82f6; border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .pro-banner-text { flex: 1; min-width: 220px; }
+  .pro-badge { display: inline-block; background: rgba(250,204,21,0.18); color: #facc15; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .pro-banner p { margin: 0; font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
+  .pro-banner-btn { background: #3b82f6; color: #ffffff; text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; transition: 0.2s; }
+  .pro-banner-btn:hover { background: #2563eb; }
+  .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .go-link { text-decoration: none; font-size: 14px; font-weight: bold; color: #60a5fa; }
+  .go-link:hover { text-decoration: underline; }
+  .pay-link-btn { display: inline-block; text-align: center; background: rgba(250,204,21,0.12); color: #facc15; border: 1px solid rgba(250,204,21,0.45); text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 10px; transition: 0.2s; }
+  .pay-link-btn:hover { background: rgba(250,204,21,0.22); }
 </style>
 
 <link rel="alternate" hreflang="ko" href="https://angelosecho.github.io/quicktool3s/" />
@@ -43,43 +55,62 @@
     <h1>설치 없는 무료 웹 계산기 모음</h1>
     <p>복잡한 엑셀이나 회원가입 없이, 돈·세금·수당을 3초 만에 1원 단위로 계산하세요.</p>
   </div>
+    <div class="pro-banner">
+    <div class="pro-banner-text">
+      <span class="pro-badge">론칭 특가 최대 75% OFF</span>
+      <p>매번 숫자 다시 입력하기 번거로우신가요? <b>엑셀 자동화 + 노션 DB 풀패키지</b>로 평생 소장하세요.</p>
+    </div>
+    <a href="https://www.latpeed.com/products/0bTeb" class="pro-banner-btn" target="_blank" rel="noopener noreferrer">셀러 마진 5시트 패키지 받기 (9,900원) →</a>
+  </div>
   <div class="grid">
-      <a href="./seller-margin/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">이커머스·셀러</span>
         <h2>스마트스토어 역마진 방어 계산기</h2>
         <p>판매가·도매원가·수수료·광고비·부가세까지 1원 단위로 정밀 계산해 역마진을 방어합니다.</p>
-        <span class="go">3초 만에 계산하기 →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./seller-margin/index.html" class="go-link">3초 만에 무료로 계산하기 →</a>
+          <a href="https://www.latpeed.com/products/0bTeb" class="pay-link-btn" target="_blank" rel="noopener noreferrer">📊 스마트스토어·쿠팡 마진 풀버전 (9,900원)</a>
+        </div>
+      </div>
       <a href="./weekly-pay/index.html" class="tool-card">
         <span class="tag">알바·노무</span>
         <h2>주휴수당 3초 자동 계산기</h2>
         <p>시급과 주간 근무시간만 넣으면 주휴수당과 예상 월급을 즉시 계산합니다.</p>
         <span class="go">3초 만에 계산하기 →</span>
       </a>
-      <a href="./freelancer-tax/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">세금·환급</span>
         <h2>프리랜서 3.3% 환급액 계산기</h2>
         <p>연간 총수입과 경비율만 입력하면 5월 종합소득세 예상 환급액을 계산합니다.</p>
-        <span class="go">3초 만에 계산하기 →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./freelancer-tax/index.html" class="go-link">3초 만에 무료로 계산하기 →</a>
+          <a href="https://www.latpeed.com/products/X1076" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 배당·대출·프리랜서 절세 풀버전 (9,900원)</a>
+        </div>
+      </div>
       <a href="./severance-pay/index.html" class="tool-card">
         <span class="tag">직장인·퇴직</span>
         <h2>퇴직금 실수령액 3초 계산기</h2>
         <p>월 평균임금과 근속일수만 넣으면 세전 퇴직금과 예상 실수령액을 계산합니다.</p>
         <span class="go">3초 만에 계산하기 →</span>
       </a>
-      <a href="./loan-interest/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">금융·대출</span>
         <h2>대출 월 이자·상환액 계산기</h2>
         <p>대출 원금과 연 이자율만 넣으면 매달 나가는 이자와 총 이자 비용을 계산합니다.</p>
-        <span class="go">3초 만에 계산하기 →</span>
-      </a>
-      <a href="./dividend-income/index.html" class="tool-card">
+        <div class="card-actions">
+          <a href="./loan-interest/index.html" class="go-link">3초 만에 무료로 계산하기 →</a>
+          <a href="https://www.latpeed.com/products/X1076" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 배당·대출·프리랜서 절세 풀버전 (9,900원)</a>
+        </div>
+      </div>
+      <div class="tool-card">
         <span class="tag">투자·배당</span>
         <h2>월배당 ETF 실수령 계산기</h2>
         <p>투자 원금과 배당수익률만 넣으면 배당소득세(15.4%) 제외 후 월 배당금을 계산합니다.</p>
-        <span class="go">3초 만에 계산하기 →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./dividend-income/index.html" class="go-link">3초 만에 무료로 계산하기 →</a>
+          <a href="https://www.latpeed.com/products/X1076" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 배당·대출·프리랜서 절세 풀버전 (9,900원)</a>
+        </div>
+      </div>
   </div>
 <script>document.getElementById('cur-year').innerText = new Date().getFullYear();</script>
 </body>

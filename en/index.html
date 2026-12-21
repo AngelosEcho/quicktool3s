@@ -31,6 +31,18 @@
   .aff-text { font-size: 16px; color: #f8fafc; font-weight: bold; line-height: 1.45; margin: 0; }
   .aff-btn { align-self: flex-start; color: #facc15; text-decoration: none; font-size: 15px; font-weight: 900; }
   .ad-slot { width: 100%; max-width: 960px; margin-top: 20px; text-align: center; }
+
+  .pro-banner { width: 100%; max-width: 720px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #3b82f6; border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .pro-banner-text { flex: 1; min-width: 220px; }
+  .pro-badge { display: inline-block; background: rgba(250,204,21,0.18); color: #facc15; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+  .pro-banner p { margin: 0; font-size: 13.5px; color: #e2e8f0; line-height: 1.45; }
+  .pro-banner-btn { background: #3b82f6; color: #ffffff; text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; transition: 0.2s; }
+  .pro-banner-btn:hover { background: #2563eb; }
+  .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .go-link { text-decoration: none; font-size: 14px; font-weight: bold; color: #60a5fa; }
+  .go-link:hover { text-decoration: underline; }
+  .pay-link-btn { display: inline-block; text-align: center; background: rgba(250,204,21,0.12); color: #facc15; border: 1px solid rgba(250,204,21,0.45); text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 10px; transition: 0.2s; }
+  .pay-link-btn:hover { background: rgba(250,204,21,0.22); }
 </style>
 
 <link rel="alternate" hreflang="ko" href="https://angelosecho.github.io/quicktool3s/" />
@@ -49,43 +61,62 @@
     <h1>Free 3-Second Online Calculators</h1>
     <p>No app install, no sign-up. Calculate profit margins, taxes, paychecks, and dividends instantly.</p>
   </div>
+    <div class="pro-banner">
+    <div class="pro-banner-text">
+      <span class="pro-badge">LAUNCH SPECIAL 66% OFF</span>
+      <p>Tired of re-entering numbers? Get the <b>Automated Excel + Notion Command Center</b> for lifetime access.</p>
+    </div>
+    <a href="https://dongsuk.gumroad.com/l/umpqnz" class="pro-banner-btn" target="_blank" rel="noopener noreferrer">Get Seller Profit System ($9.99) →</a>
+  </div>
   <div class="grid">
-      <a href="./amazon-margin/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">E-Commerce</span>
         <h2>Amazon & Shopify Profit Margin Calculator</h2>
         <p>Calculate net profit, FBA/platform fees, ad spend, and break-even price in 3 seconds.</p>
-        <span class="go">Calculate in 3s →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./amazon-margin/index.html" class="go-link">Try Free 3-Sec Web Calculator →</a>
+          <a href="https://dongsuk.gumroad.com/l/umpqnz" class="pay-link-btn" target="_blank" rel="noopener noreferrer">📊 E-Commerce Profit 5-Sheet System ($9.99)</a>
+        </div>
+      </div>
       <a href="./overtime-pay/index.html" class="tool-card">
         <span class="tag">Work & Pay</span>
         <h2>Hourly & Overtime Paycheck Calculator</h2>
         <p>Instantly calculate weekly gross pay, 1.5x overtime bonus, and estimated take-home pay.</p>
         <span class="go">Calculate in 3s →</span>
       </a>
-      <a href="./freelancer-tax/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">Tax & 1099</span>
         <h2>1099 Freelancer Tax & Write-Off Estimator</h2>
         <p>Estimate your IRS self-employment tax (15.3%) and income tax after business deductions.</p>
-        <span class="go">Calculate in 3s →</span>
-      </a>
+        <div class="card-actions">
+          <a href="./freelancer-tax/index.html" class="go-link">Try Free 3-Sec Web Calculator →</a>
+          <a href="https://dongsuk.gumroad.com/l/zruccj" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 Dividend, Loan &amp; 1099 Tax Kit ($9.99)</a>
+        </div>
+      </div>
       <a href="./retirement-401k/index.html" class="tool-card">
         <span class="tag">Retirement</span>
         <h2>401(k) & Severance Wealth Calculator</h2>
         <p>Project your 401(k) compound growth including employer match over your career.</p>
         <span class="go">Calculate in 3s →</span>
       </a>
-      <a href="./loan-payment/index.html" class="tool-card">
+      <div class="tool-card">
         <span class="tag">Loans & Debt</span>
         <h2>Mortgage & Auto Loan Monthly Calculator</h2>
         <p>Compare monthly payments and total interest across different APR interest rates.</p>
-        <span class="go">Calculate in 3s →</span>
-      </a>
-      <a href="./dividend-income/index.html" class="tool-card">
+        <div class="card-actions">
+          <a href="./loan-payment/index.html" class="go-link">Try Free 3-Sec Web Calculator →</a>
+          <a href="https://dongsuk.gumroad.com/l/zruccj" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 Dividend, Loan &amp; 1099 Tax Kit ($9.99)</a>
+        </div>
+      </div>
+      <div class="tool-card">
         <span class="tag">Dividends</span>
         <h2>Monthly Dividend Income Calculator</h2>
         <p>Find out how much passive monthly dividend income your portfolio generates.</p>
-        <span class="go">Calculate in 3s →</span>
-      </a></div>
+        <div class="card-actions">
+          <a href="./dividend-income/index.html" class="go-link">Try Free 3-Sec Web Calculator →</a>
+          <a href="https://dongsuk.gumroad.com/l/zruccj" class="pay-link-btn" target="_blank" rel="noopener noreferrer">💰 Dividend, Loan &amp; 1099 Tax Kit ($9.99)</a>
+        </div>
+      </div></div>
 <script>document.getElementById('cur-year').innerText = new Date().getFullYear();</script>
 </body>
 </html>
